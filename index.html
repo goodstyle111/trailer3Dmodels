@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>移動式控室トレーラー 3Dモデル</title>
-<meta name="claude:search" content="単軸の移動式控室トレーラーの外観を、写真4面から起こした概算寸法で再現した3Dモデル。マウスやタッチで回転・拡大でき、前後左右・上からの視点切替、寸法線の表示、壁の半透明表示ができる。内装モードでは天井が外れ四面の壁が外側へ倒れ、500mmグリッド付きの床に置いた化粧台6台・冷蔵庫・跳ね上げカウンター・固定椅子・更衣室をドラッグで動かして配置を検討できる。部品をクリックすると名称と寸法が出る。改装計画用の寸法一覧表付き。">
+<meta name="claude:search" content="単軸の移動式控室トレーラーの外観と内装を再現した3Dモデル。マウスやタッチで回転・拡大でき、前後左右・上からの視点切替、寸法線の表示、壁の半透明表示ができる。内装モードでは天井が外れ四面の壁が外側へ倒れ、500mmグリッド付きの床に置いた冷蔵庫・ドレッサー2台・テーブル・丸椅子6脚・更衣室をドラッグで動かして配置を検討できる。部品をクリックすると名称と寸法が出る。改装計画用の寸法一覧表付き。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
@@ -74,7 +74,7 @@ td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
 </section>
 <section class="wrap" style="padding-top:0">
 <h2>内装家具の配置</h2>
-<p class="note">画面上の配置と連動します。数値は家具の外形から各内壁までの距離（mm）。化粧台・跳ね上げカウンター・固定椅子・更衣室の寸法は仮の値です。</p>
+<p class="note">画面上の配置と連動します。数値は家具の外形から各内壁までの距離（mm）。layout_ver2 の配置です。ドレッサーの奥行・高さ、テーブルの高さ、丸椅子、更衣室カーテン、エアコン室内機・ブレーカーの寸法は仮の値です。</p>
 <table class="stack"><thead><tr><th>家具</th><th>寸法</th><th>壁からの距離</th><th>向き・注意</th></tr></thead><tbody id="frows"></tbody></table>
 </section>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -84,15 +84,15 @@ td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
 <script>
 {
 // ---------- 寸法データ（mm） ----------
-const D={L:3500,W:2150,H:2050,floor:520,wheelR:280,axleFromRear:1470,hitch:1375};
+const D={L:3500,W:2000,H:2050,floor:520,wheelR:280,axleFromRear:1470,hitch:1100};
 D.top=D.floor+D.H; const hx=D.L/2, hz=D.W/2;
 
 const keys=[["箱 全長",D.L],["全長（ヒッチ込み）",D.L+D.hitch],["箱 幅",D.W],["箱 高さ",D.H],["全高",D.top],["箱底 地上高",D.floor]];
 document.getElementById('keys').innerHTML=keys.map(([a,b])=>`<div class="k"><span>${a}</span><strong>${b.toLocaleString()}<small>mm</small></strong></div>`).join('');
 const rows=[
-["ボディ（箱）","3,500 × 2,150 × 高2,050","ヒッチ・付属品を除く"],
-["内寸（推定）","約3,420 × 2,070 × 1,950","壁厚40・床/天井50と仮定"],
-["乗降ドア（左面）","幅760 × 高1,860","前端から170、片開き（前側ヒンジ）"],
+["ボディ（箱）","3,500 × 2,000 × 高2,050","ヒッチ・付属品を除く（layout_ver2）"],
+["内寸（推定）","約3,420 × 1,920 × 1,950","壁厚40・床/天井50と仮定"],
+["出入口ドア（左面）","幅700 × 高1,860","前端から100〜800、片開き（前側ヒンジ）"],
 ["左面 窓","幅2,270 × 高1,120（引き違い4枚）","前端から1,000〜後端から230、窓下端は箱底から600"],
 ["右面 窓","幅2,960 × 高1,120（引き違い4枚）","前端から250〜後端から290、窓下端は箱底から600"],
 ["後面 窓","幅1,000 × 高1,080（引き違い2枚）","左右中央、窓下端は箱底から720"],
@@ -100,8 +100,11 @@ const rows=[
 ["エアコン室外機（前面）","幅800 × 高550 × 奥290","前面 右寄り、ブラケット取付"],
 ["オーニング（左右）","長さ3,150 × 高130 × 出幅140","FIAMMA F45S、収納状態"],
 ["車軸・タイヤ","単軸／タイヤ径560","車軸は後端から1,470"],
-["牽引ヒッチ（Aフレーム）","箱前端から約1,375","ジャッキ（補助輪付き）付き"],
-["スタビライザージャッキ","4本","箱の四隅"]];
+["牽引ヒッチ（Aフレーム）","箱前端から1,100","ジャッキ（補助輪付き）付き"],
+["スタビライザージャッキ","4本","箱の四隅"],
+["エアコン室内機（前面内側）","幅780 × 高280 × 奥230（仮）","前の壁の上部、床から約1,700"],
+["ブレーカー（前面内側）","幅300 × 高400 × 奥120（仮）","前の壁の右側の角"],
+["コンセント","5か所","前・右・後・左×2（layout_ver2の位置）"]];
 document.getElementById('rows').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td>${r[2]}</td></tr>`).join('');
 
 if(!window.THREE){document.getElementById('load').textContent='3Dライブラリを読み込めませんでした。再読み込みしてください。';}
@@ -145,18 +148,19 @@ function tube(p,name,size,a,b,r,m){const A=new THREE.Vector3(...a).multiplyScala
 const hinges=[];
 function face(k){const o=new THREE.Group(),h=new THREE.Group(),g=new THREE.Group();const c={R:[0,hz,0],L:[0,-hz,Math.PI],B:[-hx,0,-Math.PI/2],F:[hx,0,Math.PI/2]}[k];o.position.set(c[0]*S,0,c[1]*S);o.rotation.y=c[2];h.position.y=D.floor*S;g.position.y=-D.floor*S;h.add(g);o.add(h);root.add(o);hinges.push(h);return g;}
 const fb=(g,name,size,su,sy,sw,u,y,w,m)=>box(g,name,size,su,sy,sw,u,y,w,m);
+const mirror0=M(0xbfd3df,{metalness:.6,roughness:.08});
 
 // ---------- ボディ ----------
 const R=face('R'),Lf=face('L'),B=face('B'),F=face('F');
 const WT=40; // 壁厚（推定）
 fb(R,"右側面パネル","長さ3,500 × 高2,050 × 厚40（推定）",D.L,D.H,WT,0,D.floor+D.H/2,-WT/2,mat.body);
 fb(Lf,"左側面パネル","長さ3,500 × 高2,050 × 厚40（推定）",D.L,D.H,WT,0,D.floor+D.H/2,-WT/2,mat.body);
-fb(B,"後面パネル","幅2,070 × 高2,050 × 厚40（推定）",D.W-2*WT,D.H,WT,0,D.floor+D.H/2,-WT/2,mat.body);
-fb(F,"前面パネル","幅2,070 × 高2,050 × 厚40（推定）",D.W-2*WT,D.H,WT,0,D.floor+D.H/2,-WT/2,mat.body);
+fb(B,"後面パネル",`幅${(D.W-2*WT).toLocaleString()} × 高2,050 × 厚40（推定）`,D.W-2*WT,D.H,WT,0,D.floor+D.H/2,-WT/2,mat.body);
+fb(F,"前面パネル",`幅${(D.W-2*WT).toLocaleString()} × 高2,050 × 厚40（推定）`,D.W-2*WT,D.H,WT,0,D.floor+D.H/2,-WT/2,mat.body);
 for(const g of[R,Lf])fb(g,"下端レール","",D.L+20,70,24,0,D.floor+35,8,mat.navy);
 // 天井（内装モードで取り外し）とトリム類
 const shell=new THREE.Group();root.add(shell);
-box(shell,"天井パネル","3,500 × 2,150 × 厚50（推定）",D.L,50,D.W,0,D.top-25,0,mat.body);
+box(shell,"天井パネル",`3,500 × ${D.W.toLocaleString()} × 厚50（推定）`,D.L,50,D.W,0,D.top-25,0,mat.body);
 for(const sx of[-1,1])for(const sz of[-1,1]){
  box(shell,"コーナートリム（アルミ）","40 × 40",44,D.H+10,44,sx*(hx+2),D.floor+D.H/2,sz*(hz+2),mat.alu);
 }
@@ -187,9 +191,9 @@ for(const x of[-420,550])fb(R,"パネル継ぎ目","",4,560,3,x,yb(300),1,mat.gr
 fb(R,"ホイールアーチ","長さ820",820,170,4,-hx+D.axleFromRear,yb(85),3,mat.black);
 // 左面（u=-x）
 windows(Lf,-(hx-1000),hx-230,yb(600),yb(1720),4,"左面 窓");
-const doorU0=-(hx-170), doorU1=doorU0+760;
-fb(Lf,"乗降ドア","幅760 × 高1,860（前端から170）",760,1860,10,(doorU0+doorU1)/2,yb(40+930),5,mat.door);
-fb(Lf,"ドア枠","",780,20,6,(doorU0+doorU1)/2,yb(1910),3,mat.alu);
+const doorU0=-(hx-100), doorU1=doorU0+700;
+fb(Lf,"出入口ドア","幅700 × 高1,860（前端から100〜800）",700,1860,10,(doorU0+doorU1)/2,yb(40+930),5,mat.door);
+fb(Lf,"ドア枠","",720,20,6,(doorU0+doorU1)/2,yb(1910),3,mat.alu);
 fb(Lf,"ドア枠","",20,1880,6,doorU0-10,yb(980),3,mat.alu);
 fb(Lf,"ドア枠","",20,1880,6,doorU1+10,yb(980),3,mat.alu);
 for(const y of[300,1000,1700])fb(Lf,"ドアヒンジ","",30,70,20,doorU0+15,yb(y),14,mat.alu);
@@ -198,12 +202,12 @@ fb(Lf,"ホイールアーチ","長さ820",820,170,4,hx-D.axleFromRear,yb(85),3,m
 fb(Lf,"マーカーランプ","",180,60,30,-hx+250,yb(1980),15,mat.white);
 // 後面（u=z）
 windows(B,-500,500,yb(720),yb(1800),2,"後面 窓");
-for(const u of[-845,845]){
+for(const u of[-(hz-235),hz-235]){
  fb(B,"換気フード","470 × 360 × 出幅250",470,360,250,u,yb(1790),125,mat.grey);
  fb(B,"換気フード グリル","",430,180,6,u,yb(1700),251,mat.dark);
  const tri=new THREE.Shape();tri.moveTo(-90*S,0);tri.lineTo(90*S,0);tri.lineTo(0,160*S);tri.lineTo(-90*S,0);
  const t=tag(new THREE.Mesh(new THREE.ExtrudeGeometry(tri,{depth:12*S,bevelEnabled:false}),mat.red),"三角反射板","一辺約180");
- t.position.set(u*1.12*S,yb(80)*S,3*S);B.add(t);
+ t.position.set(Math.sign(u)*(hz-130)*S,yb(80)*S,3*S);B.add(t);
 }
 // 前面（u=-z）
 fb(F,"エアコン室外機","幅800 × 高550 × 奥290",800,550,290,-600,yb(900),200,mat.white);
@@ -218,6 +222,20 @@ fb(F,"外部コンセントボックス","250 × 200 × 100",250,200,100,80,yb(3
 const vent=tag(new THREE.Mesh(new THREE.CylinderGeometry(60*S,60*S,15*S,24),mat.grey),"丸型換気口","φ120");
 vent.rotation.x=Math.PI/2;vent.position.set(-300*S,yb(1620)*S,8*S);F.add(vent);
 fb(F,"マーカーランプ","",160,50,30,700,yb(1990),15,mat.white);
+
+// 室内の壁付け設備（壁と一緒に倒れる）  w<0 が室内側
+const iw=d=>-WT-d/2, fl=h=>D.floor+50+h; // 室内面・床上面からの高さ
+fb(F,"エアコン室内機","幅780 × 高280 × 奥230（仮）・床から約1,700",780,280,230,-110,fl(1700),iw(230),mat.white);
+fb(F,"エアコン室内機 吹出口","",700,40,10,-110,fl(1590),iw(230)-112,mat.dark);
+fb(F,"ブレーカー","幅300 × 高400 × 奥120（仮）",300,400,120,-(D.W/2-WT-200),fl(1500),iw(120),mat.grey);
+const outlet=(g,u,h,label)=>{fb(g,"コンセント（電）",label,70,120,25,u,fl(h),iw(25),mat.white);fb(g,"コンセント（電）",label,40,70,4,u,fl(h),iw(25)-14,mat.grey);};
+outlet(F,260,300,"前の壁・床から300");
+outlet(R,-850,300,"右の壁・前端から約2,600・床から300");
+outlet(B,-100,900,"後ろの壁・テーブル上・床から900");
+outlet(Lf,-550,300,"左の壁・更衣室内・床から300");
+outlet(Lf,420,300,"左の壁・前端から約2,170・床から300");
+fb(Lf,"姿見（更衣室内）","幅450 × 高1,500（仮）",450,1500,20,-300,fl(950),iw(20),mirror0);
+fb(Lf,"姿見 枠","",480,1530,12,-300,fl(950),iw(12)+2,M(0xd9c6aa));
 
 // オーニング（左右）
 for(const g of[R,Lf]){
@@ -237,7 +255,7 @@ for(const s of[-1,1]){
 }
 tube(root,"車軸","単軸（後端から1,470）",[ax,D.wheelR,-900],[ax,D.wheelR,900],40,mat.black);
 for(const x of[-hx+60,hx-60])box(root,"クロスメンバー","",100,100,1500,x,D.floor-50,0,mat.black);
-box(root,"カプラー","牽引ヒッチ（箱前端から約1,375）",300,110,120,hx+D.hitch-150,D.floor-60,0,mat.black);
+box(root,"カプラー","牽引ヒッチ（箱前端から1,100）",300,110,120,hx+D.hitch-150,D.floor-60,0,mat.black);
 tube(root,"ジャッキ（補助輪付き）","",[hx+800,150,-200],[hx+800,1000,-200],35,mat.rim);
 const jw=tag(new THREE.Mesh(new THREE.CylinderGeometry(100*S,100*S,60*S,20),mat.tire),"ジャッキ 補助輪","φ200");
 jw.rotation.x=Math.PI/2;jw.position.set((hx+800)*S,100*S,-200*S);root.add(jw);
@@ -250,8 +268,8 @@ for(const sx of[-1,1])for(const sz of[-1,1]){
 // 後部灯火・バンパー
 box(root,"リアバンパー","",60,80,2000,-hx-30,D.floor-60,0,mat.black);
 for(const s of[-1,1]){
- box(root,"テールランプ","",40,70,140,-hx-60,D.floor-60,s*960,mat.red);
- box(root,"テールランプ（ウインカー）","",40,70,120,-hx-60,D.floor-60,s*830,mat.amber);
+ box(root,"テールランプ","",40,70,140,-hx-60,D.floor-60,s*(hz-100),mat.red);
+ box(root,"テールランプ（ウインカー）","",40,70,120,-hx-60,D.floor-60,s*(hz-230),mat.amber);
 }
 box(root,"ナンバープレート","330 × 165",8,165,330,-hx-65,D.floor-190,0,mat.white);
 
@@ -264,15 +282,15 @@ function dim(a,b,text,tick){const A=new THREE.Vector3(...a).multiplyScalar(S),Bv
  const l=new THREE.LineSegments(g,dmat);l.renderOrder=9;dims.add(l);const sp=label(text);sp.position.copy(A).add(Bv).multiplyScalar(.5);sp.position.y+=.13;dims.add(sp);}
 const zR=hz+700;
 dim([-hx,20,zR],[hx,20,zR],"箱 全長 3,500",[0,0,80]);
-dim([-hx,20,zR+500],[hx+D.hitch,20,zR+500],"全長 約4,875",[0,0,80]);
-dim([-hx-600,D.top,-hz],[-hx-600,D.top,hz],"幅 2,150",[0,80,0]);
+dim([-hx,20,zR+500],[hx+D.hitch,20,zR+500],`全長 ${(D.L+D.hitch).toLocaleString()}`,[0,0,80]);
+dim([-hx-600,D.top,-hz],[-hx-600,D.top,hz],`幅 ${D.W.toLocaleString()}`,[0,80,0]);
 dim([hx+300,D.floor,-hz-300],[hx+300,D.top,-hz-300],"箱高 2,050",[80,0,0]);
 dim([-hx-300,0,-hz-300],[-hx-300,D.floor,-hz-300],"地上高 520",[80,0,0]);
-dim([-hx,D.top+350,hz],[ax,D.top+350,hz],"車軸まで 1,470",[0,80,0]);
+dim([-hx,20,hz+300],[ax,20,hz+300],"車軸まで 1,470",[0,0,80]);
 
 // ---------- 視点 ----------
 const target=new THREE.Vector3(0.3,1.3,0);
-const V={iso:[6.5,4.2,7.5],front:[10,1.6,0],back:[-10,1.6,0],left:[0.3,1.6,-10],right:[0.3,1.6,10],top:[0.3,13,0.01]};
+const V={iso:[6.5,4.2,7.5],front:[10,1.6,0],back:[-10,1.6,0],left:[0.3,1.6,-10],right:[0.3,1.6,10],top:[0.3,13,-0.01]} /* 上から：図面と同じ向き（前＝左・右側面＝上） */;
 function go(k){const p=V[k];camera.position.set(...p);controls.target.copy(target);controls.update();document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===k));}
 document.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.v)));
 go('iso');
@@ -320,8 +338,19 @@ const TYPES={
  counter:{w:540,d:350,label:"跳ね上げカウンター",size:"幅540 × 奥行350 × 高720（壁付け跳ね上げ式・仮）",build(g,n,sz){
   box(g,n,sz,540,40,20,0,700,-165,steelB); box(g,n,sz,540,25,350,0,712,0,top);
   for(const x of[-220,220])tube(g,n,sz,[x,450,-170],[x,695,110],10,steel);}},
- chair:{w:330,d:330,label:"固定椅子",size:"座面φ330 × 高450（床固定・仮）",build(g,n,sz){
+ chair:{w:330,d:330,label:"固定椅子",size:"座面φ330 × 高450（仮）",build(g,n,sz){
   cyl(g,n,sz,165,70,380,leather); cyl(g,n,sz,30,370,10,steel); box(g,n,sz,260,10,260,0,5,0,steelB);}},
+ table2:{w:1200,d:600,label:"テーブル",size:"1,200 × 600 × 高720（仮）",build(g,n,sz){
+  box(g,n,sz,1200,30,600,0,705,0,top);
+  for(const x of[-560,560])for(const z of[-260,260])box(g,n,sz,40,690,40,x,345,z,steel);}},
+ changing3:{w:900,d:900,label:"更衣室",size:"900 × 900（左の壁付け・3方カーテン）／天井カーテンレール（床から"+(CEIL-50).toLocaleString()+"）",build(g,n,sz){
+  const rail=CEIL-50,H=rail-40;
+  box(g,n,sz,900,25,25,0,rail,440,mat.alu); box(g,n,sz,25,25,900,440,rail,0,mat.alu); box(g,n,sz,25,25,900,-440,rail,0,mat.alu);
+  for(const x of[-440,440])for(const z of[-440,440])box(g,n,sz,25,60,25,x,rail+30,z,mat.alu);
+  for(let i=0;i<10;i++){const c=-450+45+i*90,o=i%2?14:-14;
+   box(g,n,sz,92,H,8,c,30+H/2,440+o,cloth);
+   {box(g,n,sz,8,H,92,440+o,30+H/2,c,cloth);box(g,n,sz,8,H,92,-440+o,30+H/2,c,cloth);}}
+  const f=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(.9,.9)),new THREE.LineBasicMaterial({color:0x7a6548}));f.rotation.x=-Math.PI/2;f.position.y=.004;g.add(f);}},
  changing:{w:900,d:900,label:"更衣室",size:"900 × 900／天井カーテンレール（床から"+(CEIL-50).toLocaleString()+"）",build(g,n,sz){
   const rail=CEIL-50;
   box(g,n,sz,900,25,25,0,rail,440,mat.alu); box(g,n,sz,25,25,900,440,rail,0,mat.alu);
@@ -330,21 +359,21 @@ const TYPES={
   for(let i=0;i<10;i++){const x=-450+45+i*90;box(g,n,sz,92,H,8,x,30+H/2,440+(i%2?14:-14),cloth);box(g,n,sz,8,H,92,440+(i%2?14:-14),30+H/2,-450+45+i*90,cloth);}
   const f=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(.9,.9)),new THREE.LineBasicMaterial({color:0x7a6548}));f.rotation.x=-Math.PI/2;f.position.y=.004;g.add(f);}}
 };
+const X=p=>D.L/2-p, ZR=p=>D.W/2-p; // layout_ver2 の「前端から」「右の外壁から」の距離 → モデル座標
 const DEFAULT=[
- {id:"dresserR1",type:"dresser",name:"化粧台 右1",x:475,z:IZ-200,rot:180},
- {id:"dresserR2",type:"dresser",name:"化粧台 右2",x:-175,z:IZ-200,rot:180},
- {id:"dresserR3",type:"dresser",name:"化粧台 右3",x:-825,z:IZ-200,rot:180},
- {id:"dresserL1",type:"dresser",name:"化粧台 左1",x:475,z:-IZ+200,rot:0},
- {id:"dresserL2",type:"dresser",name:"化粧台 左2",x:-175,z:-IZ+200,rot:0},
- {id:"dresserL3",type:"dresser",name:"化粧台 左3",x:-825,z:-IZ+200,rot:0},
- {id:"fridge",type:"fridge",name:"冷蔵庫",x:-IX+308.5,z:0,rot:90},
- {id:"changing",type:"changing",name:"更衣室",x:IX-450,z:IZ-450,rot:180},
- {id:"counterR",type:"counter",name:"跳ね上げカウンター 右",x:-IX+280,z:IZ-175,rot:180},
- {id:"counterL",type:"counter",name:"跳ね上げカウンター 左",x:-IX+280,z:-IZ+175,rot:0},
- {id:"chairR",type:"chair",name:"固定椅子 右",x:-IX+280,z:IZ-535,rot:0},
- {id:"chairL",type:"chair",name:"固定椅子 左",x:-IX+280,z:-IZ+535,rot:0}];
-// 旧配置キー "trailer-layout-v1" はブラウザに残したまま（新レイアウトは別キー）
-const KEY="trailer-layout-v2-k4q9zx";
+ {id:"fridge",type:"fridge",name:"冷蔵庫",x:X(450),z:IZ-308.5,rot:180},
+ {id:"dresser1",type:"dresser",name:"ドレッサー 1",x:X(1025),z:IZ-200,rot:180},
+ {id:"dresser2",type:"dresser",name:"ドレッサー 2",x:X(1675),z:IZ-200,rot:180},
+ {id:"stoolD1",type:"chair",name:"丸椅子（ドレッサー1前）",x:X(1025),z:ZR(630),rot:0},
+ {id:"stoolD2",type:"chair",name:"丸椅子（ドレッサー2前）",x:X(1675),z:ZR(630),rot:0},
+ {id:"table",type:"table2",name:"テーブル",x:-IX+600,z:ZR(1100),rot:0},
+ {id:"stoolT1",type:"chair",name:"丸椅子（テーブル右前）",x:X(2600),z:ZR(300),rot:0},
+ {id:"stoolT2",type:"chair",name:"丸椅子（テーブル右後）",x:X(3200),z:ZR(300),rot:0},
+ {id:"stoolT3",type:"chair",name:"丸椅子（テーブル左前）",x:X(2600),z:-ZR(300),rot:0},
+ {id:"stoolT4",type:"chair",name:"丸椅子（テーブル左後）",x:X(3200),z:-ZR(300),rot:0},
+ {id:"changing",type:"changing3",name:"更衣室",x:X(1250),z:-IZ+450,rot:0}];
+// 以前の配置キー（v1・v2）はブラウザに残したまま。layout_ver2 は別キー
+const KEY="trailer-layout-v3-ver2";
 let items=JSON.parse(JSON.stringify(DEFAULT));
 try{const sv=JSON.parse(localStorage.getItem(KEY)||"null");if(Array.isArray(sv))for(const it of items){const o=sv.find(v=>v.id===it.id);if(o&&isFinite(o.x)&&isFinite(o.z)&&isFinite(o.rot))Object.assign(it,{x:+o.x,z:+o.z,rot:+o.rot});}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(items.map(({id,x,z,rot})=>({id,x,z,rot}))));}catch(e){}};
